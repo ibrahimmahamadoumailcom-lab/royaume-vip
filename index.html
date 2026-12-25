@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Royaume des Boules VIP</title>
     
-    <!-- Configuration pour l'installation (PWA) -->
+    <!-- Configuration PWA pour installation -->
     <link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoiUm95YXVtZSBkZXMgQm91bGVzIFZJUCIsInNob3J0X25hbWUiOiJSb3lhdW1lVklQIiwic3RhcnRfdXJsIjoiLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiMxMDE4MjciLCJ0aGVtZV9jb2xvciI6IiMxMDE4MjciLCJpY29ucyI6W3sic3JjIjoiaHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy8wLzA3L0Nyb3duX2ljb24uc3ZnIiwic2l6ZXMiOiIxOTJ4MTkyIiwidHlwZSI6ImltYWdlL3N2Zyt4bWwifV19">
     <link rel="apple-touch-icon" href="https://upload.wikimedia.org/wikipedia/commons/0/07/Crown_icon.svg">
 
@@ -17,7 +17,6 @@
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body { margin: 0; background: var(--dark); color: #c1cad7; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding-bottom: 80px; }
         
-        /* En-tête avec Logo */
         header { 
             background: linear-gradient(180deg, #172b48 0%, #101827 100%); 
             padding: 20px; text-align: center; 
@@ -42,7 +41,6 @@
         
         h2 { color: var(--gold); font-size: 18px; margin: 0 0 15px 0; display: flex; align-items: center; gap: 8px; }
         
-        /* Grille 5/90 Optimisée Mobile */
         .grille { 
             display: grid; 
             grid-template-columns: repeat(6, 1fr); 
@@ -64,7 +62,6 @@
             box-shadow: 0 0 10px var(--gold); transform: scale(1.1); z-index: 10;
         }
 
-        /* Boutons d'action */
         .btn-main { 
             background: linear-gradient(45deg, var(--gold), #d4a017); 
             color: var(--dark); border: none; padding: 16px; 
@@ -82,7 +79,6 @@
             display: flex; align-items: center; justify-content: center; flex-direction: column;
         }
 
-        /* Section Paiement */
         .vip-section { border: 2px solid var(--gold); background: linear-gradient(180deg, #1d2b40 0%, #152030 100%); position: relative; overflow: hidden; }
         .vip-badge { position: absolute; top: -10px; right: -10px; background: var(--gold); color: var(--dark); padding: 20px 10px 10px 30px; border-bottom-left-radius: 20px; font-weight: bold; font-size: 12px; transform: rotate(45deg); }
         
@@ -99,16 +95,13 @@
         .pay-btn:active { transform: scale(0.95); }
         .pay-icon { font-size: 24px; margin-bottom: 2px; }
 
-        /* Couleurs Opérateurs */
-        .bg-airtel { background: #ff0000; }
-        .bg-moov { background: #006837; } /* Vert Moov/Nita */
-        .bg-mtn { background: #ffcc00; color: #000; }
+        .bg-moov { background: #006837; } /* Nita */
+        .bg-mtn { background: #ffcc00; color: #000; } /* Amanata */
         .bg-wave { background: #1dc4ff; }
         .bg-whatsapp { background: #25D366; grid-column: span 2; }
 
         footer { text-align: center; padding: 30px 20px; color: #5c6b7f; font-size: 11px; }
         
-        /* Notification d'installation */
         .install-banner { 
             position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); 
             background: var(--gold); color: var(--dark); padding: 12px 25px; 
@@ -122,7 +115,6 @@
 
     <header>
         <div class="logo-container">
-            <!-- REMPLACEZ CE LIEN PAR L'URL DE VOTRE LOGO -->
             <img src="https://cdn-icons-png.flaticon.com/512/263/263071.png" alt="Logo" class="logo-img">
             <h1>Royaume des Boules</h1>
         </div>
@@ -130,7 +122,6 @@
     </header>
 
     <main>
-        <!-- Jeu 5/90 -->
         <div class="carte">
             <h2>🎯 Votre Combinaison (5/90)</h2>
             <div style="text-align:center; margin-bottom:15px; font-size:14px; color:#8899a6;">
@@ -147,7 +138,6 @@
             </div>
         </div>
 
-        <!-- Paiements -->
         <div class="carte vip-section">
             <div class="vip-badge">VIP</div>
             <h2>💎 Abonnement Premium</h2>
@@ -161,29 +151,24 @@
             </div>
 
             <div class="pay-grid">
-                <!-- Airtel Money -->
-                <a href="tel:*503*89151817*Montant#" class="pay-btn bg-airtel">
-                    <span class="pay-icon">📡</span> Airtel Money
-                </a>
-                
                 <!-- Moov Money (Nita) -->
-                <a href="tel:*544*89151817*Montant#" class="pay-btn bg-moov">
-                    <span class="pay-icon">🟢</span> Moov (Nita)
+                <a href="https://nita.bj" target="_blank" class="pay-btn bg-moov">
+                    <span class="pay-icon">🟢</span> Ouvrir Nita (Moov)
                 </a>
                 
-                <!-- MTN MoMo -->
-                <a href="tel:*133*89151817*Montant#" class="pay-btn bg-mtn">
-                    <span class="pay-icon">🟡</span> MTN MoMo
+                <!-- MTN MoMo (Amanata) -->
+                <a href="https://amanata.mtn.bj" target="_blank" class="pay-btn bg-mtn">
+                    <span class="pay-icon">🟡</span> Ouvrir Amanata (MTN)
                 </a>
                 
-                <!-- Wave -->
-                <a href="https://wave.com/send" target="_blank" class="pay-btn bg-wave">
-                    <span class="pay-icon">🌊</span> Wave
+                <!-- Wave Bénin -->
+                <a href="https://wave.com/bj" target="_blank" class="pay-btn bg-wave">
+                    <span class="pay-icon">🌊</span> Ouvrir Wave
                 </a>
 
                 <!-- WhatsApp Confirmation -->
-                <a href="https://wa.me/22989151817?text=Bonjour,%20je%20veux%20m'abonner%20VIP%20Royaume%20des%20Boules.%20Voici%20ma%20preuve%20de%20paiement." target="_blank" class="pay-btn bg-whatsapp">
-                    <span class="pay-icon">💬</span> Envoyer preuve WhatsApp
+                <a href="https://wa.me/22989151817?text=Bonjour%20Royaume%20VIP,%20je%20viens%20de%20payer%202000F%20sur%20le%2089151817.%20Voici%20ma%20preuve." target="_blank" class="pay-btn bg-whatsapp">
+                    <span class="pay-icon">💬</span> Envoyer Preuve au 89151817
                 </a>
             </div>
         </div>
@@ -201,24 +186,21 @@
 
     <footer>
         © 2024 Royaume des Boules VIP<br>
-        Contact: 89151817 (Nita/Amanata)<br>
+        Contact: 89151817 (Nita/Amanata/Wave)<br>
         Jouez responsable. Interdit aux -18 ans.
     </footer>
 
-    <!-- Bannière d'installation -->
     <div id="installBanner" class="install-banner" onclick="this.style.display='none'">
         📲 Installez l'application !
     </div>
 
     <script>
-        // Logique du jeu 5/90
         const grille = document.getElementById('grilleBoules');
         const resultatDiv = document.getElementById('resultat');
         const countSpan = document.getElementById('count');
         let selection = [];
         const MAX = 5; const TOTAL = 90;
 
-        // Génération de la grille
         for(let i=1; i<=TOTAL; i++) {
             const b = document.createElement('div');
             b.className = 'balle'; b.textContent = i;
@@ -260,7 +242,6 @@
             resultatDiv.innerHTML = "Touchez 5 numéros pour commencer";
         }
 
-        // Petit effet visuel simple lors de la validation
         function confettiEffect() {
             const colors = ['#f6c453', '#ffffff', '#1dc4ff'];
             for(let i=0; i<30; i++) {
@@ -280,7 +261,6 @@
             }
         }
 
-        // Détection PWA pour installation
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             const banner = document.getElementById('installBanner');
