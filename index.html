@@ -64,11 +64,11 @@ footer{text-align:center;color:#c1cad7;padding:20px;font-size:13px}
       <p>🔒 Débloquez les pronostics avancés avec votre code VIP.</p>
       <div class="price">Prix : 1 000 FCFA / mois</div>
 
-      <div class="pay"><b>🔵 Wave</b><span id="numWave">77 00 00 00</span><button onclick="copier('numWave')">📋</button></div>
-      <div class="pay"><b>🟠 AmanaTa</b><span id="numAmana">90 00 00 00</span><button onclick="copier('numAmana')">📋</button></div>
-      <div class="pay"><b>🟢 Nita</b><span id="numNita">80 00 00 00</span><button onclick="copier('numNita')">📋</button></div>
+      <div class="pay"><b>🔵 Wave</b><span id="numWave">89 15 18 17</span><button onclick="copier('numWave')">📋</button></div>
+      <div class="pay"><b>🟠 AmanaTa</b><span id="numAmana">89 15 18 17</span><button onclick="copier('numAmana')">📋</button></div>
+      <div class="pay"><b>🟢 Nita</b><span id="numNita">89 15 18 17</span><button onclick="copier('numNita')">📋</button></div>
 
-      <a class="wa" href="https://wa.me/22700000000?text=Bonjour,%20j'ai%20payé%20pour%20le%20VIP%20👑" target="_blank">📲 Envoyer la preuve sur WhatsApp</a>
+      <a class="wa" href="https://wa.me/22789151817?text=Bonjour,%20j'ai%20payé%20pour%20le%20VIP%20👑" target="_blank">📲 Envoyer la preuve sur WhatsApp</a>
 
       <input id="codeVip" placeholder="Entrez votre code VIP">
       <button onclick="activerVIP()">✅ Activer</button>
@@ -118,7 +118,8 @@ const fmt = arr => arr.map(n => String(n).padStart(2, '0')).join(' - ');
 function generer() { document.getElementById('res').textContent = fmt(tirage(5)); }
 
 // ===== VIP =====
-const CODES_VIP = ['VIP2026', 'NIGER-OR', 'BOULES-1000'];
+// 👉 Ici tu mets tes vrais codes VIP. '1991' est ajouté.
+const CODES_VIP = ['VIP2026', 'NIGER-OR', 'BOULES-1000', '1991'];
 
 function copier(id) {
   const t = document.getElementById(id).innerText.replace(/\s/g, '');
