@@ -5,10 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#101827">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Royaume des Boules VIP - Niger</title>
     
-    <!-- Configuration PWA pour installation -->
+    <!-- Configuration PWA -->
     <link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoiUm95YXVtZSBkZXMgQm91bGVzIFZJUCIsInNob3J0X25hbWUiOiJSb3lhdW1lVklQIiwic3RhcnRfdXJsIjoiLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiMxMDE4MjciLCJ0aGVtZV9jb2xvciI6IiMxMDE4MjciLCJpY29ucyI6W3sic3JjIjoiaHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy8wLzA3L0Nyb3duX2ljb24uc3ZnIiwic2l6ZXMiOiIxOTJ4MTkyIiwidHlwZSI6ImltYWdlL3N2Zyt4bWwifV19">
     <link rel="apple-touch-icon" href="https://upload.wikimedia.org/wikipedia/commons/0/07/Crown_icon.svg">
 
@@ -85,21 +84,21 @@
         .price-display { text-align: center; font-size: 32px; color: white; font-weight: bold; margin: 10px 0; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
         .price-display span { font-size: 14px; color: var(--gold); font-weight: normal; display: block; margin-top: 5px; }
 
-        .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+        .pay-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 20px; }
         .pay-btn { 
-            display: flex; flex-direction: column; align-items: center; justify-content: center; 
-            padding: 15px 10px; border-radius: 12px; text-decoration: none; 
-            color: white; font-weight: bold; font-size: 13px; gap: 5px;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 15px; border-radius: 12px; text-decoration: none; 
+            color: white; font-weight: bold; font-size: 14px;
             transition: transform 0.2s; border: 1px solid rgba(255,255,255,0.1);
         }
-        .pay-btn:active { transform: scale(0.95); }
-        .pay-icon { font-size: 24px; margin-bottom: 2px; }
+        .pay-btn:active { transform: scale(0.98); }
+        .pay-icon { font-size: 24px; }
 
         /* Couleurs Opérateurs Niger */
-        .bg-moov { background: #006837; } /* MyNITA */
-        .bg-airtel { background: #ff0000; } /* Amanata */
+        .bg-nita { background: #006837; } /* MyNITA */
+        .bg-amanata { background: #ff0000; } /* Amanata */
         .bg-wave { background: #1dc4ff; }
-        .bg-whatsapp { background: #25D366; grid-column: span 2; }
+        .bg-whatsapp { background: #25D366; }
 
         footer { text-align: center; padding: 30px 20px; color: #5c6b7f; font-size: 11px; }
         
@@ -119,7 +118,7 @@
             <img src="https://cdn-icons-png.flaticon.com/512/263/263071.png" alt="Logo" class="logo-img">
             <h1>Royaume des Boules</h1>
         </div>
-        <div class="subtitle">Niger • Bénin • Côte d'Ivoire | Format 5/90</div>
+        <div class="subtitle">Niger • Format 5/90 • NAP1 & NAP2</div>
     </header>
 
     <main>
@@ -143,33 +142,33 @@
             <div class="vip-badge">VIP</div>
             <h2>💎 Abonnement Premium</h2>
             <p style="font-size:13px; line-height:1.4; color:#a0aec0;">
-                Recevez vos <strong>NAP1 & NAP2</strong> garantis et accédez aux statistiques secrètes.
+                Recevez vos <strong>NAP1 & NAP2</strong> garantis. Payez 1000F via votre application préférée.
             </p>
             
             <div class="price-display">
                 1.000 FCFA
-                <span>Paiement sécurisé au +227 89 15 18 17</span>
+                <span>Sur le +227 89 15 18 17</span>
             </div>
 
             <div class="pay-grid">
-                <!-- MyNITA (Moov Niger) -->
-                <a href="https://mynita.moov.ne" target="_blank" class="pay-btn bg-moov">
-                    <span class="pay-icon">🟢</span> Ouvrir MyNITA
+                <!-- Bouton MyNITA (Redirige vers WhatsApp avec message pré-écrit) -->
+                <a href="https://wa.me/22789151817?text=Bonjour,%20je%20veux%20payer%201000F%20via%20MyNITA%20pour%20les%20NAP." target="_blank" class="pay-btn bg-nita">
+                    <span class="pay-icon">🟢</span> Payer avec MyNITA (Moov)
                 </a>
                 
-                <!-- Amanata (Airtel Niger) -->
-                <a href="https://amanata.airtel.ne" target="_blank" class="pay-btn bg-airtel">
-                    <span class="pay-icon">🔴</span> Ouvrir Amanata
+                <!-- Bouton Amanata -->
+                <a href="https://wa.me/22789151817?text=Bonjour,%20je%20veux%20payer%201000F%20via%20Amanata%20pour%20les%20NAP." target="_blank" class="pay-btn bg-amanata">
+                    <span class="pay-icon">🔴</span> Payer avec Amanata (Airtel)
                 </a>
                 
-                <!-- Wave Niger -->
-                <a href="https://wave.com/ne" target="_blank" class="pay-btn bg-wave">
-                    <span class="pay-icon">🌊</span> Ouvrir Wave
+                <!-- Bouton Wave -->
+                <a href="https://wa.me/22789151817?text=Bonjour,%20je%20veux%20payer%201000F%20via%20Wave%20pour%20les%20NAP." target="_blank" class="pay-btn bg-wave">
+                    <span class="pay-icon">🌊</span> Payer avec Wave
                 </a>
 
-                <!-- WhatsApp Confirmation (Numéro Niger +227) -->
-                <a href="https://wa.me/22789151817?text=Bonjour%20Royaume%20VIP,%20je%20viens%20de%20payer%201000F%20pour%20les%20NAP.%20Voici%20ma%20preuve." target="_blank" class="pay-btn bg-whatsapp">
-                    <span class="pay-icon">💬</span> Envoyer Preuve au 89151817
+                <!-- Bouton WhatsApp Général -->
+                <a href="https://wa.me/22789151817?text=Bonjour%20Royaume%20VIP,%20je%20viens%20de%20payer%201000F.%20Voici%20ma%20preuve." target="_blank" class="pay-btn bg-whatsapp">
+                    <span class="pay-icon">💬</span> Envoyer ma preuve de paiement
                 </a>
             </div>
         </div>
@@ -187,7 +186,7 @@
 
     <footer>
         © 2024 Royaume des Boules VIP<br>
-        Contact: +227 89 15 18 17 (MyNITA/Amanata/Wave)<br>
+        Contact: +227 89 15 18 17<br>
         Jouez responsable. Interdit aux -18 ans.
     </footer>
 
