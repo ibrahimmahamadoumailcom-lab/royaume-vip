@@ -1,92 +1,321 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Royaume des Boules VIP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LE ROYAUME DES BOULES VIP</title>
 <style>
-body { background: #101827; color: white; font-family: Arial; padding: 15px; }
-h1 { color: #f6c453; text-align: center; }
-.grille { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 20px 0; }
-.balle { background: #304866; color: white; width: 100%; aspect-ratio: 1; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer; border: 2px solid #405878; }
-.balle.active { background: #f6c453; color: #101827; border-color: #f6c453; }
-button { background: #f6c453; color: #101827; border: none; padding: 15px; border-radius: 10px; font-weight: bold; width: 100%; font-size: 16px; margin: 10px 0; cursor: pointer; }
-.resultat { text-align: center; padding: 15px; background: #1d2b40; border-radius: 10px; margin-top: 15px; min-height: 50px; }
-.vip { background: #1d2b40; padding: 20px; border-radius: 15px; margin-top: 20px; border: 2px solid #f6c453; }
-.pay-btn { display: block; text-align: center; padding: 14px; border-radius: 10px; text-decoration: none; color: white; font-weight: bold; margin: 8px 0; }
-.nita { background: #006837; }
-.amana { background: #e60000; }
-.wave { background: #1dc4ff; }
-.wa { background: #25D366; }
+*{box-sizing:border-box}
+body{
+ margin:0;padding:15px;
+ background:#0b1220;color:white;
+ font-family:Arial,sans-serif;
+}
+h1,h2{text-align:center;color:#f6c453}
+h1{font-size:27px}
+.panel{
+ background:#17263c;
+ padding:18px;margin:15px 0;
+ border:1px solid #405675;
+ border-radius:16px;
+}
+button{
+ width:100%;padding:14px;
+ margin:7px 0;border:0;
+ border-radius:10px;
+ background:#f6c453;
+ color:#101827;font-weight:bold;
+ font-size:16px;
+}
+input,select{
+ width:100%;padding:13px;
+ margin:8px 0;
+ border-radius:9px;
+ border:1px solid #50627b;
+ background:#0d192a;color:white;
+}
+.gold{color:#f6c453}
+.center{text-align:center}
+.price{font-size:34px;color:#f6c453;font-weight:bold}
+.hidden{display:none!important}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(6,1fr);
+ gap:7px;margin:15px 0;
+}
+.ball{
+ aspect-ratio:1;border-radius:50%;
+ background:#304866;color:white;
+ border:2px solid #526780;
+ display:flex;align-items:center;
+ justify-content:center;
+ font-weight:bold;
+ padding:0;
+}
+.ball.active{
+ background:#f6c453;color:#101827;
+}
+.result{
+ background:#0d192a;
+ padding:16px;border-radius:10px;
+ text-align:center;margin-top:12px;
+}
+.vip{color:#f6c453;font-weight:bold}
+.pay{background:#168653;color:white}
 </style>
 </head>
 <body>
 
+<header class="center">
 <h1>👑 LE ROYAUME DES BOULES</h1>
-<p style="text-align:center; color:#8899a6;">Niger • 5/90 • NAP1 & NAP2</p>
+<p>🇳🇪 Niger • 🇧🇯 Bénin • 🇨🇮 Côte d'Ivoire</p>
+<p class="gold">NAP1 • NAP2 • ESPACE VIP</p>
+</header>
 
-<h2 style="color:#f6c453;">🎯 Choisissez 5 numéros</h2>
-<p style="text-align:center;">Sélection : <span id="count" style="color:#f6c453; font-weight:bold; font-size:20px;">0</span> / 5</p>
+<section id="paywall" class="panel">
+<h2>💎 ABONNEMENT VIP</h2>
+<div class="center price">2 000 FCFA</div>
+<p class="center">Accès aux générateurs et pronostics VIP.</p>
+<p class="center gold">Paiement NITA : 94456167</p>
 
-<div class="grille" id="grille"></div>
+<button class="pay" onclick="contact()">
+💬 CONTACTER POUR PAYER
+</button>
 
-<button onclick="generer()">🔮 Valider le Pronostic</button>
-<button onclick="reset()" style="background:#2a3b55; color:#8899a6;">🗑️ Tout effacer</button>
-<div class="resultat" id="resultat">Touchez 5 boules pour commencer</div>
+<h3>🔐 Déjà membre ?</h3>
+<input id="code" placeholder="Ton code VIP">
+<button onclick="activate()">ACTIVER MON ACCÈS</button>
+<p id="message" class="center"></p>
+</section>
 
-<div class="vip">
-<h2 style="color:#f6c453;">💎 Abonnement VIP - 1.000 FCFA</h2>
-<p style="text-align:center; font-size:24px; font-weight:bold;">1.000 F</p>
-<p style="text-align:center; color:#f6c453;">Sur le +227 89 15 18 17</p>
+<main id="app" class="hidden">
 
-<a href="https://wa.me/22789151817?text=Bonjour,%20je%20veux%20payer%201000F%20via%20MyNITA%20pour%20les%20NAP." target="_blank" class="pay-btn nita">🟢 Payer avec MyNITA (Moov)</a>
-<a href="https://wa.me/22789151817?text=Bonjour,%20je%20veux%20payer%201000F%20via%20Amanata%20pour%20les%20NAP." target="_blank" class="pay-btn amana">🔴 Payer avec Amanata (Airtel)</a>
-<a href="https://wa.me/22789151817?text=Bonjour,%20je%20veux%20payer%201000F%20via%20Wave%20pour%20les%20NAP." target="_blank" class="pay-btn wave">🌊 Payer avec Wave</a>
-<a href="https://wa.me/22789151817?text=Bonjour%20Royaume%20VIP,%20j'ai%20payé%201000F.%20Voici%20ma%20preuve." target="_blank" class="pay-btn wa">💬 Envoyer ma preuve</a>
+<section class="panel">
+<h2>🔥 GÉNÉRATEUR NAP</h2>
+
+<button onclick="nap1()">🎯 GÉNÉRER NAP1</button>
+<button onclick="nap2()">🔥 GÉNÉRER NAP2</button>
+
+<div id="result" class="result">
+Tes combinaisons apparaîtront ici.
 </div>
+</section>
+
+<section class="panel">
+<h2>🎱 CHOISIR 5 NUMÉROS</h2>
+<p class="center">Sélection : <span id="count" class="gold">0</span>/5</p>
+<div class="grid" id="grid"></div>
+<button onclick="validate()">VALIDER</button>
+<button onclick="reset()" style="background:#304866;color:white">
+EFFACER
+</button>
+<div id="manual" class="result"></div>
+</section>
+
+<section class="panel">
+<h2>📊 HISTORIQUE</h2>
+<div id="history"></div>
+<button onclick="clearHistory()">EFFACER HISTORIQUE</button>
+</section>
+
+<button onclick="logout()">DÉCONNEXION</button>
+</main>
+
+<section class="panel" id="admin">
+<h2>👑 ADMINISTRATEUR</h2>
+<input id="adminPassword" type="password"
+placeholder="Mot de passe administrateur">
+<button onclick="adminLogin()">OUVRIR ADMIN</button>
+
+<div id="adminArea" class="hidden">
+<h3>Créer un code VIP</h3>
+<input id="newCode" placeholder="Exemple ROYAUME2027">
+<button onclick="createCode()">CRÉER LE CODE</button>
+<div id="adminMessage"></div>
+</div>
+</section>
+
+<section class="panel center">
+<h2>⚠️ JEU RESPONSABLE</h2>
+<p>Les combinaisons sont aléatoires.
+Aucun gain n'est garanti.
+Jouez toujours de manière responsable.</p>
+</section>
 
 <script>
-var grille = document.getElementById('grille');
-var selection = [];
+const ADMIN_PASSWORD="9445";
 
-for (var i = 1; i <= 90; i++) {
-    var b = document.createElement('div');
-    b.className = 'balle';
-    b.textContent = i;
-    b.num = i;
-    b.onclick = function() {
-        var idx = selection.indexOf(this.num);
-        if (idx > -1) {
-            selection.splice(idx, 1);
-            this.classList.remove('active');
-        } else if (selection.length < 5) {
-            selection.push(this.num);
-            this.classList.add('active');
-        }
-        document.getElementById('count').textContent = selection.length;
-    };
-    grille.appendChild(b);
+let selection=[];
+let historyData=JSON.parse(
+ localStorage.getItem("royaume_history")||"[]"
+);
+
+const grid=document.getElementById("grid");
+
+for(let i=1;i<=90;i++){
+ const b=document.createElement("button");
+ b.className="ball";
+ b.textContent=String(i).padStart(2,"0");
+ b.onclick=()=>{
+  const index=selection.indexOf(i);
+  if(index>=0){
+   selection.splice(index,1);
+   b.classList.remove("active");
+  }else if(selection.length<5){
+   selection.push(i);
+   b.classList.add("active");
+  }
+  document.getElementById("count").textContent=selection.length;
+ };
+ grid.appendChild(b);
 }
 
-function generer() {
-    if (selection.length === 5) {
-        var nums = selection.slice().sort(function(a,b){return a-b;}).join(' - ');
-        document.getElementById('resultat').innerHTML = '✅ COMBINAISON : <strong style="color:#f6c453; font-size:22px;">' + nums + '</strong>';
-    } else {
-        document.getElementById('resultat').innerHTML = '⚠️ Il manque ' + (5 - selection.length) + ' numéro(s)';
-    }
+function randomNumbers(n){
+ let numbers=Array.from(
+  {length:90},(_,i)=>i+1
+ );
+ for(let i=numbers.length-1;i>0;i--){
+  let j=Math.floor(Math.random()*(i+1));
+  [numbers[i],numbers[j]]=[numbers[j],numbers[i]];
+ }
+ return numbers.slice(0,n).sort((a,b)=>a-b);
 }
 
-function reset() {
-    selection = [];
-    var boules = document.querySelectorAll('.balle');
-    for (var j = 0; j < boules.length; j++) {
-        boules[j].classList.remove('active');
-    }
-    document.getElementById('count').textContent = '0';
-    document.getElementById('resultat').innerHTML = 'Touchez 5 boules pour commencer';
+function format(numbers){
+ return numbers.map(n=>String(n).padStart(2,"0")).join(" - ");
 }
+
+function save(type,numbers){
+ historyData.unshift({
+  type:type,
+  numbers:format(numbers),
+  date:new Date().toLocaleString("fr-FR")
+ });
+ historyData=historyData.slice(0,50);
+ localStorage.setItem(
+  "royaume_history",JSON.stringify(historyData)
+ );
+ renderHistory();
+}
+
+function nap1(){
+ let n=randomNumbers(1);
+ document.getElementById("result").innerHTML=
+ "NAP1 : <span class='vip'>"+format(n)+"</span>";
+ save("NAP1",n);
+}
+
+function nap2(){
+ let n=randomNumbers(5);
+ document.getElementById("result").innerHTML=
+ "NAP2 : <span class='vip'>"+format(n)+"</span>";
+ save("NAP2",n);
+}
+
+function validate(){
+ if(selection.length!==5){
+  alert("Choisis exactement 5 numéros.");
+  return;
+ }
+ let n=[...selection].sort((a,b)=>a-b);
+ document.getElementById("manual").innerHTML=
+ "<span class='vip'>"+format(n)+"</span>";
+ save("MANUEL",n);
+}
+
+function reset(){
+ selection=[];
+ document.querySelectorAll(".ball").forEach(b=>
+  b.classList.remove("active")
+ );
+ document.getElementById("count").textContent="0";
+ document.getElementById("manual").textContent="";
+}
+
+function renderHistory(){
+ document.getElementById("history").innerHTML=
+ historyData.map(x=>
+  "<p>"+x.type+" : <b class='gold'>"+
+  x.numbers+"</b><br><small>"+x.date+"</small></p>"
+ ).join("")||"Aucun historique";
+}
+
+function clearHistory(){
+ if(confirm("Effacer l'historique ?")){
+  historyData=[];
+  localStorage.removeItem("royaume_history");
+  renderHistory();
+ }
+}
+
+function contact(){
+ window.open(
+  "https://wa.me/22794456167?text="+
+  encodeURIComponent("Bonjour, je souhaite payer mon abonnement VIP de 2000 FCFA par NITA."),
+  "_blank"
+ );
+}
+
+function activate(){
+ let code=document.getElementById("code").value.trim().toUpperCase();
+ let codes=JSON.parse(
+  localStorage.getItem("royaume_codes")||"[]"
+ );
+ if(codes.includes(code)){
+  localStorage.setItem("royaume_vip","oui");
+  showApp();
+ }else{
+  document.getElementById("message").textContent=
+  "Code incorrect. Contacte l'administrateur.";
+ }
+}
+
+function showApp(){
+ document.getElementById("paywall").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
+ document.getElementById("admin").classList.add("hidden");
+}
+
+function logout(){
+ localStorage.removeItem("royaume_vip");
+ location.reload();
+}
+
+function adminLogin(){
+ if(document.getElementById("adminPassword").value===
+ ADMIN_PASSWORD){
+  document.getElementById("adminArea").classList.remove("hidden");
+ }else{
+  alert("Mot de passe incorrect");
+ }
+}
+
+function createCode(){
+ let code=document.getElementById("newCode").value.trim().toUpperCase();
+ if(code.length<6){
+  alert("Minimum 6 caractères");
+  return;
+ }
+ let codes=JSON.parse(
+  localStorage.getItem("royaume_codes")||"[]"
+ );
+ if(codes.includes(code)){
+  alert("Ce code existe déjà");
+  return;
+ }
+ codes.push(code);
+ localStorage.setItem("royaume_codes",JSON.stringify(codes));
+ document.getElementById("adminMessage").textContent=
+ "Code créé : "+code;
+ document.getElementById("newCode").value="";
+}
+
+if(localStorage.getItem("royaume_vip")==="oui"){
+ showApp();
+}
+
+renderHistory();
 </script>
-
 </body>
 </html>
