@@ -118,6 +118,52 @@ EFFACER
 <div id="history"></div>
 <button onclick="clearHistory()">EFFACER HISTORIQUE</button>
 </section>
+<section class="panneau" id="twoSur">
+  <h2>👑 TWO SÛR 5/90</h2>
+  <p>🇳🇪 NIGER</p>
+  <textarea id="archivesNiger" placeholder="Colle ici les boules gagnantes du Niger"></textarea>
+
+  <p>🇧🇯 BÉNIN</p>
+  <textarea id="archivesBenin" placeholder="Colle ici les boules gagnantes du Bénin"></textarea>
+
+  <button onclick="genererTwoSur()">GÉNÉRER LES PRONOSTICS</button>
+
+  <div id="resultatTwoSur"></div>
+</section>
+
+<script>
+function genererTwoSur() {
+  function analyser(id) {
+    const texte = document.getElementById(id).value;
+    const numeros = (texte.match(/\d+/g) || [])
+      .map(Number).filter(n => n >= 1 && n <= 90);
+
+    const frequences = {};
+    numeros.forEach(n => {
+      frequences[n] = (frequences[n] || 0) + 1;
+    });
+
+    return Object.entries(frequences)
+      .sort((a,b) => b[1] - a[1])
+      .slice(0,5);
+  }
+
+  const niger = analyser("archivesNiger");
+  const benin = analyser("archivesBenin");
+
+  function afficher(nom, liste) {
+    if (!liste.length) return nom + " : ajoute les archives d'abord.";
+    return "<h3>" + nom + "</h3>" +
+      "<p>TOP 2 : " + liste.slice(0,2).map(x => x[0]).join(" - ") + "</p>" +
+      "<p>TOP 5 : " + liste.map(x => x[0]).join(" - ") + "</p>";
+  }
+
+  document.getElementById("resultatTwoSur").innerHTML =
+    afficher("🇳🇪 NIGER", niger) +
+    afficher("🇧🇯 BÉNIN", benin);
+}
+</script>
+ 
 
 <button onclick="logout()">DÉCONNEXION</button>
 </main>
