@@ -7,62 +7,24 @@
 <title>LE ROYAUME DES BOULES VIP</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;padding:15px;
- background:#0b1220;color:white;
- font-family:Arial,sans-serif;
-}
+body{margin:0;padding:15px;background:#0b1220;color:white;font-family:Arial,sans-serif}
 h1,h2{text-align:center;color:#f6c453}
-h1{font-size:27px}
-.panel{
- background:#17263c;
- padding:18px;margin:15px 0;
- border:1px solid #405675;
- border-radius:16px;
-}
-button{
- width:100%;padding:14px;
- margin:7px 0;border:0;
- border-radius:10px;
- background:#f6c453;
- color:#101827;font-weight:bold;
- font-size:16px;
-}
-input,select{
- width:100%;padding:13px;
- margin:8px 0;
- border-radius:9px;
- border:1px solid #50627b;
- background:#0d192a;color:white;
-}
+h1{font-size:26px}
+.panel{background:#17263c;padding:18px;margin:15px 0;border:1px solid #405675;border-radius:16px}
+button{width:100%;padding:14px;margin:7px 0;border:0;border-radius:10px;background:#f6c453;color:#101827;font-weight:bold;font-size:16px}
+input,textarea,select{width:100%;padding:13px;margin:8px 0;border-radius:9px;border:1px solid #50627b;background:#0d192a;color:white}
+textarea{min-height:110px;resize:vertical}
 .gold{color:#f6c453}
 .center{text-align:center}
 .price{font-size:34px;color:#f6c453;font-weight:bold}
 .hidden{display:none!important}
-.grid{
- display:grid;
- grid-template-columns:repeat(6,1fr);
- gap:7px;margin:15px 0;
-}
-.ball{
- aspect-ratio:1;border-radius:50%;
- background:#304866;color:white;
- border:2px solid #526780;
- display:flex;align-items:center;
- justify-content:center;
- font-weight:bold;
- padding:0;
-}
-.ball.active{
- background:#f6c453;color:#101827;
-}
-.result{
- background:#0d192a;
- padding:16px;border-radius:10px;
- text-align:center;margin-top:12px;
-}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:15px 0}
+.ball{aspect-ratio:1;border-radius:50%;background:#304866;color:white;border:2px solid #526780;display:flex;align-items:center;justify-content:center;font-weight:bold;padding:0}
+.ball.active{background:#f6c453;color:#101827}
+.result{background:#0d192a;padding:16px;border-radius:10px;text-align:center;margin-top:12px;overflow-wrap:anywhere}
 .vip{color:#f6c453;font-weight:bold}
 .pay{background:#168653;color:white}
+.small{font-size:12px;color:#b8c5d6}
 </style>
 </head>
 <body>
@@ -70,7 +32,7 @@ input,select{
 <header class="center">
 <h1>👑 LE ROYAUME DES BOULES</h1>
 <p>🇳🇪 Niger • 🇧🇯 Bénin • 🇨🇮 Côte d'Ivoire</p>
-<p class="gold">NAP1 • NAP2 • ESPACE VIP</p>
+<p class="gold">NAP1 • NAP2 • TWO SÛR • ESPACE VIP</p>
 </header>
 
 <section id="paywall" class="panel">
@@ -78,13 +40,9 @@ input,select{
 <div class="center price">2 000 FCFA</div>
 <p class="center">Accès aux générateurs et pronostics VIP.</p>
 <p class="center gold">Paiement NITA : 94456167</p>
-
-<button class="pay" onclick="contact()">
-💬 CONTACTER POUR PAYER
-</button>
-
+<button class="pay" onclick="contact()">💬 CONTACTER POUR PAYER</button>
 <h3>🔐 Déjà membre ?</h3>
-<input id="code" placeholder="Ton code VIP">
+<input id="code" maxlength="6" placeholder="Code VIP de 6 caractères">
 <button onclick="activate()">ACTIVER MON ACCÈS</button>
 <p id="message" class="center"></p>
 </section>
@@ -93,13 +51,9 @@ input,select{
 
 <section class="panel">
 <h2>🔥 GÉNÉRATEUR NAP</h2>
-
 <button onclick="nap1()">🎯 GÉNÉRER NAP1</button>
 <button onclick="nap2()">🔥 GÉNÉRER NAP2</button>
-
-<div id="result" class="result">
-Tes combinaisons apparaîtront ici.
-</div>
+<div id="result" class="result">Tes combinaisons apparaîtront ici.</div>
 </section>
 
 <section class="panel">
@@ -107,10 +61,25 @@ Tes combinaisons apparaîtront ici.
 <p class="center">Sélection : <span id="count" class="gold">0</span>/5</p>
 <div class="grid" id="grid"></div>
 <button onclick="validate()">VALIDER</button>
-<button onclick="reset()" style="background:#304866;color:white">
-EFFACER
-</button>
+<button onclick="reset()" style="background:#304866;color:white">EFFACER</button>
 <div id="manual" class="result"></div>
+</section>
+
+<section class="panel">
+<h2>👑 TWO SÛR 5/90</h2>
+<p class="small">Colle les résultats archivés. Les fréquences sont des statistiques historiques, pas des garanties de gains.</p>
+
+<h3>🇨🇮 ARCHIVES CÔTE D'IVOIRE</h3>
+<textarea id="archivesCI" placeholder="Colle ici les résultats de Côte d'Ivoire"></textarea>
+
+<h3>🇳🇪 ARCHIVES NIGER</h3>
+<textarea id="archivesNiger" placeholder="Colle ici les résultats du Niger"></textarea>
+
+<h3>🇧🇯 ARCHIVES BÉNIN</h3>
+<textarea id="archivesBenin" placeholder="Colle ici les résultats du Bénin"></textarea>
+
+<button onclick="genererTwoSur()">📊 ANALYSER ET GÉNÉRER</button>
+<div id="resultatTwoSur" class="result">Les analyses apparaîtront ici.</div>
 </section>
 
 <section class="panel">
@@ -118,85 +87,35 @@ EFFACER
 <div id="history"></div>
 <button onclick="clearHistory()">EFFACER HISTORIQUE</button>
 </section>
-<section class="panneau" id="twoSur">
-  <h2>👑 TWO SÛR 5/90</h2>
-  <p>🇳🇪 NIGER</p>
-  <textarea id="archivesNiger" placeholder="Colle ici les boules gagnantes du Niger"></textarea>
 
-  <p>🇧🇯 BÉNIN</p>
-  <textarea id="archivesBenin" placeholder="Colle ici les boules gagnantes du Bénin"></textarea>
-
-  <button onclick="genererTwoSur()">GÉNÉRER LES PRONOSTICS</button>
-
-  <div id="resultatTwoSur"></div>
-</section>
-
-<script>
-function genererTwoSur() {
-  function analyser(id) {
-    const texte = document.getElementById(id).value;
-    const numeros = (texte.match(/\d+/g) || [])
-      .map(Number).filter(n => n >= 1 && n <= 90);
-
-    const frequences = {};
-    numeros.forEach(n => {
-      frequences[n] = (frequences[n] || 0) + 1;
-    });
-
-    return Object.entries(frequences)
-      .sort((a,b) => b[1] - a[1])
-      .slice(0,5);
-  }
-
-  const niger = analyser("archivesNiger");
-  const benin = analyser("archivesBenin");
-
-  function afficher(nom, liste) {
-    if (!liste.length) return nom + " : ajoute les archives d'abord.";
-    return "<h3>" + nom + "</h3>" +
-      "<p>TOP 2 : " + liste.slice(0,2).map(x => x[0]).join(" - ") + "</p>" +
-      "<p>TOP 5 : " + liste.map(x => x[0]).join(" - ") + "</p>";
-  }
-
-  document.getElementById("resultatTwoSur").innerHTML =
-    afficher("🇳🇪 NIGER", niger) +
-    afficher("🇧🇯 BÉNIN", benin);
-}
-</script>
- 
-
-<button onclick="logout()">DÉCONNEXION</button>
+<button onclick="logout()" style="background:#304866;color:white">DÉCONNEXION</button>
 </main>
 
 <section class="panel" id="admin">
 <h2>👑 ADMINISTRATEUR</h2>
-<input id="adminPassword" type="password"
-placeholder="Mot de passe administrateur">
+<input id="adminPassword" type="password" placeholder="Mot de passe administrateur">
 <button onclick="adminLogin()">OUVRIR ADMIN</button>
 
 <div id="adminArea" class="hidden">
-<h3>Créer un code VIP</h3>
-<input id="newCode" placeholder="Exemple ROYAUME2027">
+<h3>Créer un code VIP de 6 caractères</h3>
+<input id="newCode" maxlength="6" placeholder="Exemple : ROI626">
 <button onclick="createCode()">CRÉER LE CODE</button>
-<div id="adminMessage"></div>
+<button onclick="generateCode()">GÉNÉRER UN CODE AUTOMATIQUE</button>
+<div id="adminMessage" class="result"></div>
+<h3>Codes enregistrés sur cet appareil</h3>
+<div id="codeList"></div>
 </div>
 </section>
 
 <section class="panel center">
 <h2>⚠️ JEU RESPONSABLE</h2>
-<p>Les combinaisons sont aléatoires.
-Aucun gain n'est garanti.
-Jouez toujours de manière responsable.</p>
+<p>Les combinaisons sont aléatoires. Aucun gain n'est garanti. Jouez toujours de manière responsable.</p>
 </section>
 
 <script>
 const ADMIN_PASSWORD="9445";
-
 let selection=[];
-let historyData=JSON.parse(
- localStorage.getItem("royaume_history")||"[]"
-);
-
+let historyData=JSON.parse(localStorage.getItem("royaume_history")||"[]");
 const grid=document.getElementById("grid");
 
 for(let i=1;i<=90;i++){
@@ -218,9 +137,7 @@ for(let i=1;i<=90;i++){
 }
 
 function randomNumbers(n){
- let numbers=Array.from(
-  {length:90},(_,i)=>i+1
- );
+ let numbers=Array.from({length:90},(_,i)=>i+1);
  for(let i=numbers.length-1;i>0;i--){
   let j=Math.floor(Math.random()*(i+1));
   [numbers[i],numbers[j]]=[numbers[j],numbers[i]];
@@ -239,23 +156,19 @@ function save(type,numbers){
   date:new Date().toLocaleString("fr-FR")
  });
  historyData=historyData.slice(0,50);
- localStorage.setItem(
-  "royaume_history",JSON.stringify(historyData)
- );
+ localStorage.setItem("royaume_history",JSON.stringify(historyData));
  renderHistory();
 }
 
 function nap1(){
  let n=randomNumbers(1);
- document.getElementById("result").innerHTML=
- "NAP1 : <span class='vip'>"+format(n)+"</span>";
+ document.getElementById("result").innerHTML="NAP1 : <span class='vip'>"+format(n)+"</span>";
  save("NAP1",n);
 }
 
 function nap2(){
  let n=randomNumbers(5);
- document.getElementById("result").innerHTML=
- "NAP2 : <span class='vip'>"+format(n)+"</span>";
+ document.getElementById("result").innerHTML="NAP2 : <span class='vip'>"+format(n)+"</span>";
  save("NAP2",n);
 }
 
@@ -265,26 +178,20 @@ function validate(){
   return;
  }
  let n=[...selection].sort((a,b)=>a-b);
- document.getElementById("manual").innerHTML=
- "<span class='vip'>"+format(n)+"</span>";
+ document.getElementById("manual").innerHTML="<span class='vip'>"+format(n)+"</span>";
  save("MANUEL",n);
 }
 
 function reset(){
  selection=[];
- document.querySelectorAll(".ball").forEach(b=>
-  b.classList.remove("active")
- );
+ document.querySelectorAll(".ball").forEach(b=>b.classList.remove("active"));
  document.getElementById("count").textContent="0";
  document.getElementById("manual").textContent="";
 }
 
 function renderHistory(){
  document.getElementById("history").innerHTML=
- historyData.map(x=>
-  "<p>"+x.type+" : <b class='gold'>"+
-  x.numbers+"</b><br><small>"+x.date+"</small></p>"
- ).join("")||"Aucun historique";
+ historyData.map(x=>"<p>"+x.type+" : <b class='gold'>"+x.numbers+"</b><br><small>"+x.date+"</small></p>").join("")||"Aucun historique";
 }
 
 function clearHistory(){
@@ -296,24 +203,21 @@ function clearHistory(){
 }
 
 function contact(){
- window.open(
-  "https://wa.me/22794456167?text="+
-  encodeURIComponent("Bonjour, je souhaite payer mon abonnement VIP de 2000 FCFA par NITA."),
-  "_blank"
- );
+ window.open("https://wa.me/22794456167?text="+encodeURIComponent("Bonjour, je souhaite payer mon abonnement VIP de 2000 FCFA par NITA."),"_blank");
 }
 
 function activate(){
  let code=document.getElementById("code").value.trim().toUpperCase();
- let codes=JSON.parse(
-  localStorage.getItem("royaume_codes")||"[]"
- );
+ let codes=JSON.parse(localStorage.getItem("royaume_codes")||"[]");
+ if(code.length!==6){
+  document.getElementById("message").textContent="Le code doit contenir exactement 6 caractères.";
+  return;
+ }
  if(codes.includes(code)){
   localStorage.setItem("royaume_vip","oui");
   showApp();
  }else{
-  document.getElementById("message").textContent=
-  "Code incorrect. Contacte l'administrateur.";
+  document.getElementById("message").textContent="Code incorrect. Contacte l'administrateur.";
  }
 }
 
@@ -329,9 +233,9 @@ function logout(){
 }
 
 function adminLogin(){
- if(document.getElementById("adminPassword").value===
- ADMIN_PASSWORD){
+ if(document.getElementById("adminPassword").value===ADMIN_PASSWORD){
   document.getElementById("adminArea").classList.remove("hidden");
+  renderCodes();
  }else{
   alert("Mot de passe incorrect");
  }
@@ -339,28 +243,80 @@ function adminLogin(){
 
 function createCode(){
  let code=document.getElementById("newCode").value.trim().toUpperCase();
- if(code.length<6){
-  alert("Minimum 6 caractères");
+ if(!/^[A-Z0-9]{6}$/.test(code)){
+  alert("Le code doit contenir exactement 6 lettres ou chiffres.");
   return;
  }
- let codes=JSON.parse(
-  localStorage.getItem("royaume_codes")||"[]"
- );
+ let codes=JSON.parse(localStorage.getItem("royaume_codes")||"[]");
  if(codes.includes(code)){
-  alert("Ce code existe déjà");
+  alert("Ce code existe déjà.");
   return;
  }
  codes.push(code);
  localStorage.setItem("royaume_codes",JSON.stringify(codes));
- document.getElementById("adminMessage").textContent=
- "Code créé : "+code;
+ document.getElementById("adminMessage").textContent="Code créé : "+code;
  document.getElementById("newCode").value="";
+ renderCodes();
 }
 
-if(localStorage.getItem("royaume_vip")==="oui"){
- showApp();
+function generateCode(){
+ const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+ let code="";
+ for(let i=0;i<6;i++) code+=chars[Math.floor(Math.random()*chars.length)];
+ document.getElementById("newCode").value=code;
+ createCode();
 }
 
+function renderCodes(){
+ let codes=JSON.parse(localStorage.getItem("royaume_codes")||"[]");
+ document.getElementById("codeList").innerHTML=codes.map(c=>"<p class='gold'>"+c+"</p>").join("")||"Aucun code créé sur cet appareil.";
+}
+
+/* Analyse des fréquences des archives */
+function analyserArchives(id){
+ const texte=document.getElementById(id).value;
+ const numeros=(texte.match(/\d+/g)||[])
+  .map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=90);
+ const frequences={};
+ numeros.forEach(n=>frequences[n]=(frequences[n]||0)+1);
+ return Object.entries(frequences)
+  .map(([numero,total])=>({numero:Number(numero),total}))
+  .sort((a,b)=>b.total-a.total||a.numero-b.numero);
+}
+
+function genererTwoSur(){
+ const ci=analyserArchives("archivesCI");
+ const niger=analyserArchives("archivesNiger");
+ const benin=analyserArchives("archivesBenin");
+
+ function calculer(local,reference){
+  const scores={};
+  local.forEach(x=>scores[x.numero]=(scores[x.numero]||0)+x.total);
+  reference.forEach(x=>scores[x.numero]=(scores[x.numero]||0)+x.total);
+  return Object.entries(scores)
+   .map(([numero,total])=>({numero:Number(numero),total}))
+   .sort((a,b)=>b.total-a.total||a.numero-b.numero)
+   .slice(0,5);
+ }
+
+ function afficher(nom,local){
+  if(!local.length && !ci.length){
+   return "<h3>"+nom+"</h3><p>Ajoute les archives de ce pays ou de Côte d'Ivoire.</p>";
+  }
+  const top=calculer(local,ci);
+  const top2=top.slice(0,2);
+  return "<h3>"+nom+"</h3>"+
+   "<p>🎯 TWO SÛR : <span class='vip'>"+top2.map(x=>String(x.numero).padStart(2,"0")).join(" - ")+"</span></p>"+
+   "<p>TOP 5 : <b class='gold'>"+top.map(x=>String(x.numero).padStart(2,"0")).join(" - ")+"</b></p>"+
+   "<p class='small'>Fréquences cumulées Niger/Bénin et Côte d'Ivoire selon les archives saisies.</p>";
+ }
+
+ document.getElementById("resultatTwoSur").innerHTML=
+  afficher("🇳🇪 NIGER",niger)+afficher("🇧🇯 BÉNIN",benin)+
+  "<p class='small'>L'analyse dépend des résultats collés. Les fréquences passées ne prédisent pas les prochains tirages.</p>";
+}
+
+if(localStorage.getItem("royaume_vip")==="oui") showApp();
 renderHistory();
 </script>
 </body>
